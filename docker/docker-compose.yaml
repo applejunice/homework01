@@ -1,0 +1,13 @@
+services:
+  # VRChat宣传网站
+  myvrc:
+    image: myvrc:latest
+    container_name: myvrc
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
